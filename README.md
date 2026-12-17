@@ -32,4 +32,4 @@ TF-IDF с логистической регрессией получил 0,2510 
 | 3 | 52,69 | 1,66 |
 | 5 | 57,05 | 1,84 |
 
-[Презентация для защиты](defense.pdf)
+Презентация на [официальном русском шаблоне МИСИС](https://misis.ru/university/rebranding/#presentation). [PowerPoint](defense.pptx) · [PDF](defense.pdf)
