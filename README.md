@@ -1,10 +1,17 @@
 # Исследование влияния диалогового контекста на качество автоматического распознавания эмоций в текстовых сообщениях
 
+**Авторы проекта**
+
+- Верещагина Татьяна Владимировна
+- Бабенко Анастасия Сергеевна
+
+Группа БПМ-23-ПО-3, Университет МИСИС
+
 Помогают ли предыдущие реплики определить эмоцию текущего сообщения? Проверяем девять вариантов на двух англоязычных корпусах. Используем только текст.
 
-**[Итоговый ноутбук № 16](https://colab.research.google.com/drive/1Q-ZadEx84lTxzP8qcOVWN16p5qP_bBqG)** · [Все ноутбуки и пояснения](https://docs.google.com/spreadsheets/d/1ArFW1Y8W6LiyGWNViFVEqsGN5BuxuPT2IT6v2wvfdhs/edit) · [Презентация](defense.pdf)
+**[Итоговый ноутбук № 16](https://colab.research.google.com/drive/1Q-ZadEx84lTxzP8qcOVWN16p5qP_bBqG)** · [Все ноутбуки в Colab](explanations/README.md) · [Презентация](defense.pdf)
 
-[Разборы кода](explanations/README.md) · [Демо без обучения](demo/README.md) · [Веса и архив для просмотра](https://github.com/tvveres/dialogue-emotion-recognition/releases/tag/v1.0) · [Скачать PowerPoint](defense.pptx)
+[Демо без обучения](demo/README.md) · [Скачать веса моделей](https://github.com/tvveres/dialogue-emotion-recognition/releases/tag/v1.0) · [Скачать PowerPoint](defense.pptx)
 
 ## Как читать результаты
 
@@ -22,7 +29,7 @@ Macro F1 усредняет F1 семи классов с одинаковым �
 | DialogueRNN, адаптация | 0,3660 | 0,3680 | 0,3488 | 0,3428 |
 | DistilBERT, k = 3 с маркерами | 0,3884 | 0,3766 | 0,3447 | 0,4084 |
 
-- **Помогает ли история?** На MELD окно k=3, выбранное по dev, получило 0,3627 на тесте против 0,3687 при k=0 (−0,60 п. п.). Среди четырёх окон без маркеров на тесте лидировало k=5 (0,3756). Выбирать окно по тесту задним числом нельзя. На DailyDialog k=5 лидировало на dev и дало 0,4197 на тесте против 0,3898 без истории (+2,99 п. п.).
+- **Помогает ли история?** На MELD окно k=3, выбранное по dev, получило 0,3627 на тесте против 0,3687 при k=0 (−0,60 п. п.). Среди четырёх окон без маркеров на тесте лидировало k=5 (0,3756). На DailyDialog k=5 лидировало на dev и дало 0,4197 на тесте против 0,3898 без истории (+2,99 п. п.).
 - **Важна ли длина?** Одна предыдущая реплика снизила Macro F1 на обоих тестах. Дальнейшее увеличение окна помогало в этих запусках, но добавление истории не даёт гарантированного выигрыша.
 - **Насколько силён трансформер?** DistilBERT без истории опередил лучший классический вариант TF-IDF с логистической регрессией на 11,77 п. п. на MELD и на 14,49 п. п. на DailyDialog.
 - **Каким эмоциям помогает k=3?** В MELD вырос F1 грусти (+7,13 п. п.) и снизился F1 удивления (−4,86 п. п.). В DailyDialog выиграла радость (+8,78 п. п.), а у гнева F1 снизился на 9,81 п. п. В № 05 на MELD при переходе от k=0 к k=3 модель исправила 172 ответа и допустила 271 новую ошибку. По агрегированным матрицам DailyDialog нельзя восстановить такие парные переходы.
@@ -47,19 +54,19 @@ MELD сохраняет официальные разбиения. Для DailyD
 
 1. Для просмотра откройте [№ 16](notebooks/16_final_results.ipynb). Он содержит снимок метрик, перепроверяет их и строит графики без обучения.
 2. Для повторного эксперимента откройте нужный файл в Google Colab и выполните ячейки сверху вниз. Источники данных загружаются автоматически. Для № 03–05, 07, 09 и 13–15 предпочтителен GPU. В № 14 можно использовать CPU, кодирование реплик займёт больше времени.
-3. Для DistilBERT используем две эпохи, AdamW, шаг 2 × 10⁻⁵, батч 32 и seed 42. В № 14 замораживаем энкодер и обучаем рекуррентную сеть десять эпох. В № 13–15 последняя ячейка создаёт ZIP с лучшими весами и метриками во временной среде. Скачайте его до завершения сессии, если нужны веса нового запуска.
+3. Для DistilBERT используем две эпохи, AdamW, шаг 2 × 10⁻⁵, батч 32 и seed 42. В № 14 замораживаем энкодер и обучаем рекуррентную сеть десять эпох. В № 13–15 последняя ячейка сохраняет лучшие веса и метрики во временный ZIP-архив.
 4. После повторного обучения замените соответствующие записи в начале № 16. Для № 12–15 они доступны в последней строке сводки. Сравнивайте все окна в рамках одного протокола. Разные устройства и версии библиотек могут давать немного разные оценки.
 
-| Ноутбуки | Содержание |
+| Открыть в Colab | Содержание |
 |---|---|
-| 01–02 | MELD, проверка истории и базовые модели |
-| 03–05 | DistilBERT, окна 0, 1, 3 и парный разбор ошибок |
-| 06–09 | FastText, окно 5, первые итоги MELD, скорость и проверка весов |
-| 10 | Обзор [DialogueRNN](https://arxiv.org/abs/1811.00405), [DialogueGCN](https://aclanthology.org/D19-1015/) и [EmoBERTa](https://arxiv.org/abs/2108.12009) |
-| 11–13 | DailyDialog, очистка, три базовые модели и четыре окна DistilBERT |
-| 14 | Однонаправленная текстовая адаптация DialogueRNN на двух корпусах |
-| 15 | Маркеры говорящих по идее EmoBERTa на DistilBERT при k = 3 |
-| 16 | Общая таблица, графики, проверка метрик и выводы |
+| [01](https://colab.research.google.com/drive/1DuojiZpJ6S_KeaGIZx1WQ4YElActs-Xy), [02](https://colab.research.google.com/drive/1XvxwRin219nXqqHxuAMxJFakt1HV1_Ax) | MELD, проверка истории и базовые модели |
+| [03](https://colab.research.google.com/drive/1xR8UzaWQAIvAV2iGkqpBuOIGPoIi1d-d), [04](https://colab.research.google.com/drive/1afaIk7BehYLx6S-rocJO9ZVqSlErNWFY), [05](https://colab.research.google.com/drive/1hzx11Bxih6Jz_VQ_ibX_JRR76Ek_YLBL) | DistilBERT, окна 0, 1, 3 и парный разбор ошибок |
+| [06](https://colab.research.google.com/drive/1iF18xTBfQc6F-oxXW9hX4gyYks_U_Uhg), [07](https://colab.research.google.com/drive/138jA_55xmEv4I0fNeXGFWJDpXTtfKhAq), [08](https://colab.research.google.com/drive/1y85oZa6U_B1vTBSvfvkiyB3JI2gBE2xX), [09](https://colab.research.google.com/drive/1IAeXGZC90h1xQ1hMNPrJqjCRa-QA_ePi) | FastText, окно 5, первые итоги MELD, скорость и проверка весов |
+| [10](https://colab.research.google.com/drive/1csoy9OkBK-RWszETFL6tw3c2CWXfaAh1) | Обзор [DialogueRNN](https://arxiv.org/abs/1811.00405), [DialogueGCN](https://aclanthology.org/D19-1015/) и [EmoBERTa](https://arxiv.org/abs/2108.12009) |
+| [11](https://colab.research.google.com/drive/1kBHsMf-Ro81XtXmGSf5vZ6LT1Xeg6jY8), [12](https://colab.research.google.com/drive/1eIrf0M43FhNJZCZ0YbvVWTL0Dj3SJ8UO), [13](https://colab.research.google.com/drive/1u19op1YL-6Gq-QvQSjvKwn0aH0scHzbU) | DailyDialog, очистка, три базовые модели и четыре окна DistilBERT |
+| [14](https://colab.research.google.com/drive/1DjWjtBft_ysbn9VTtTXD_kAVUza8Qgff) | Однонаправленная текстовая адаптация DialogueRNN на двух корпусах |
+| [15](https://colab.research.google.com/drive/1ldA3FhQhMMv_ntyJjk2mMTGMzfKztl-Z) | Маркеры говорящих по идее EmoBERTa на DistilBERT при k = 3 |
+| [16](https://colab.research.google.com/drive/1Q-ZadEx84lTxzP8qcOVWN16p5qP_bBqG) | Общая таблица, графики, проверка метрик и выводы |
 
 ## Скорость на Tesla T4
 
@@ -71,5 +78,3 @@ MELD сохраняет официальные разбиения. Для DailyD
 | 1 | 43,57 | 1,23 |
 | 3 | 52,69 | 1,66 |
 | 5 | 57,05 | 1,84 |
-
-Презентация на [официальном русском шаблоне МИСИС](https://misis.ru/university/rebranding/#presentation). [PowerPoint](defense.pptx) · [PDF](defense.pdf)
