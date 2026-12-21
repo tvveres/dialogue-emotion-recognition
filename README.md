@@ -4,6 +4,8 @@
 
 **[Итоговый ноутбук № 16](https://colab.research.google.com/drive/1Q-ZadEx84lTxzP8qcOVWN16p5qP_bBqG)** · [Все ноутбуки и пояснения](https://docs.google.com/spreadsheets/d/1ArFW1Y8W6LiyGWNViFVEqsGN5BuxuPT2IT6v2wvfdhs/edit) · [Презентация](defense.pdf)
 
+[Разборы кода](explanations/README.md) · [Демо без обучения](demo/README.md) · [Веса и архив для просмотра](https://github.com/tvveres/dialogue-emotion-recognition/releases/tag/v1.0) · [Скачать PowerPoint](defense.pptx)
+
 ## Как читать результаты
 
 Macro F1 усредняет F1 семи классов с одинаковым весом. Для каждого корпуса модели обучались независимо. В пределах корпуса все варианты оценивались на одних и тех же репликах. Эпоху и основное окно DistilBERT выбираем по валидационной части (dev).
